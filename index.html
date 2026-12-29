@@ -30,6 +30,30 @@ footer{font-size:.8rem;color:var(--muted);padding-top:20px}
 <body><main>
 <header class="masthead"><p class="kicker">AI NEWS BRIEFING</p><h1>AIニュース朝刊</h1><p class="subtitle">世界のAI研究・技術・産業の動向を毎朝7時（日本時間）から更新。</p></header>
 <!-- EDITIONS:BEGIN -->
+<article class="edition" id="2026-12-30">
+<header class="edition-header"><time datetime="2026-12-30">2026年12月30日（水）</time><p>朝刊・日本時間</p></header>
+<p>12月29日から30日朝（日本時間）の動向を中心に、12月29日付arXiv新着および年末の未紹介発表を含む8件。企業の自己評価・プレプリント・独立検証の進捗を区別して記載した。</p>
+<section><h2>最新ニュース</h2>
+<p><strong>完全BSD予想の独立検証、修正版で全18,108モジュールのカーネル再検査が完了</strong>　ウォータールー大学のMichael Rubinsteinの12月29日21:39 UTC（30日06:39 JST）時点の報告によると、証明側の6ファイルに公開済みの2つの修正を適用した別の検証環境では、全18,108モジュールのleanchecker再検査が通過した。定理のchallengeファイルは変更されておらず、追加公理はない。元の公開コミットの再検査は18,085/18,108、公式Comparatorは2/11で、修正版のComparatorも9/10までの進捗。 重要性：前日からの実質的な進展であり、巨大な証明の再検査に必要な計算資源と、証明内容を変更しないよう配慮した検証の設計が分かる。ただし補助定義の数学的忠実性の監査は別問題であり、原版の全検査完了ではない。 <a href="https://mrubinst.github.io/openai-bsd-lean-check/" rel="noopener noreferrer">独立検証ログ（12月29日 UTC）</a></p>
+<p><strong>Google、Gemini 4の2モデルに関するコードの流出を公表</strong>　12月24〜25日に独立したクラウド試験環境への不正アクセスが発生し、Gemini 4 HydrogenとCarbonに関連するコードが持ち出された。Googleは29日に公表し、現時点でモデル改変、顧客・ユーザー・学習データへのアクセス、未発表の次世代モデルへのアクセスを示す証拠はないと説明した。 重要性：フロンティアAI企業の研究資産そのものが攻撃対象になっている。流出物がモデルウェイトを含むかは公表されておらず、技術流出の程度はまだ評価できない。 <a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/" rel="noopener noreferrer">Google公式発表（12月29日）</a> · <a href="https://www.reuters.com/technology/google-says-attacker-stole-code-two-gemini-ai-models-testing-environment-breach-2026-12-29/" rel="noopener noreferrer">Reuters（12月29日）</a></p>
+</section>
+<section><h2>研究論文</h2>
+<p><strong>各ニューロンを強化学習エージェントとみなす、逆伝播フェーズ不要の深層学習</strong>　DualverseAIの研究は、確率的な二値ニューロンを局所報酬で更新するWeight Maximizationに、出力分散を調整するAdaptive Noise Controlを導入した。8層ネットワークで、MinAtarでは逆伝播の100.8%、5種類のAtariゲームでは97.4%のリターンを報告。教師あり学習3課題でも比較性能の99.4%を達成した。人間が確認したAI研究エージェントの発見を発展させた研究と記載されている。 重要性：深層ネットワークの分散安定性と局所的な信用割当の組み合わせにより、逆伝播に依存しない学習法を拡張できる可能性がある。大規模LLMでの性能や電力削減は未実証。 <a href="https://arxiv.org/abs/2612.41475" rel="noopener noreferrer">arXiv:2612.41475（12月24日投稿・29日新着）</a> · <a href="https://arxiv.org/html/2612.41475v1" rel="noopener noreferrer">HTML全文</a></p>
+<p><strong>KPop：推論エンジンと学習エンジンの確率のずれをKLダイバージェンスで制御</strong>　同じモデルウェイトでも、MoEのルーティングや浮動小数点演算の差により、rollout時と学習時のトークン確率が一致しない。Ant Groupなどの研究は、一定の確率比でトークンを除外する従来法に代え、Bernoulli(p)とBernoulli(q)の双方向KLダイバージェンスを利用するKPopを提案。低確率トークンへの過剰なマスキングを減らし、Ring-miniのAIME 2025ではIcePop比約3ポイントの改善を報告した。 重要性：情報理論に基づいて、分散強化学習の数値誤差と勾配信号の損失を両立して制御する研究。あらゆるモデル・学習条件における安定性の保証ではない。 <a href="https://arxiv.org/abs/2612.42394" rel="noopener noreferrer">arXiv:2612.42394（12月25日投稿・29日新着）</a> · <a href="https://arxiv.org/html/2612.42394v1" rel="noopener noreferrer">HTML全文</a></p>
+<p><strong>AutoResearch-SQL：AIによるAI研究では、固定計画より実験結果に応じた計画変更が有効</strong>　13モデルの研究提案を評価し、6種類のエージェントに384 GPU時間の予算でGemma 4 12BのText-to-SQL能力を改善させた。固定計画では最高評価の2提案がベースラインを下回った一方、適応的な計画を許した4エージェントは全て対応するベースラインを上回った。3回の研究反復で65.25%から69.10%へ改善した事例も報告された。 重要性：研究提案のもっともらしさと実際の学習成果は別であり、予算管理と実測による方針修正が重要だと示す。対象はText-to-SQLであり、一般的な再帰的自己改善の実証ではない。 <a href="https://arxiv.org/abs/2612.41495" rel="noopener noreferrer">arXiv:2612.41495（12月24日投稿・29日新着）</a></p>
+</section>
+<section><h2>新モデル</h2>
+<p><strong>Sand AI、音声と映像を同時生成する482BモデルMAGI-2のウェイトを公開</strong>　総482B・活性約27BのMoE型拡散モデル。映像と音声を共通の時間軸で扱い、16回のデノイズで540pまたは720pの動画と44.1kHzステレオ音声を生成する。標準BF16推論には約240GBメモリのGPUが8基必要とされる。 重要性：映像と音声を別々に生成して同期するのではなく、統合的に生成するモデルを研究できる。ウェイト公開だが商用利用と他モデルへの蒸留には許諾が必要で、無制限のオープンソースではない。 <a href="https://huggingface.co/sand-ai/MAGI-2" rel="noopener noreferrer">公式モデルカード</a> · <a href="https://github.com/SandAI-org/MAGI-2" rel="noopener noreferrer">推論コード（12月28日公開）</a> · <a href="https://www.advanceintelligence.ai/2026-12-28" rel="noopener noreferrer">公開告知の記録（12月28日）</a></p>
+</section>
+<section><h2>主要企業の動向</h2>
+<p><strong>AWS、OpenAIのCodexハーネスを管理型エージェントサービスとして提供</strong>　Amazon Bedrock Managed Agents for OpenAIのプレビューを28日に発表。AWSがエージェントループ、永続的セッション、コンテキスト圧縮、オプションのサブエージェント並列実行を管理する。コマンドなどの実行環境は利用者が制御し、IAMで認証しCloudTrailに記録できる。 重要性：数時間から数日間の研究・開発作業を行うエージェントの運用基盤が標準化されつつある。権限管理や操作の妥当性は利用者側でも設計する必要がある。 <a href="https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/" rel="noopener noreferrer">AWS公式技術ブログ（12月28日）</a></p>
+<p><strong>Reflection、Beam 1.0を半数のGPUで配備する量子化・推論最適化の詳細を公開</strong>　501Bの既存モデルについて、BF16で934GiBのウェイトをFP8で469GiB、NVFP4で約274GiBに圧縮。100万トークンのコンテキストをB300 GPU 8基ではなく4基で提供でき、22ベンチマークの中央値でBF16比99.93%・98.98%の性能を維持したと報告した。DFlash2による投機的デコードも1ユーザー当たり2〜3倍の生成速度を報告。 重要性：量子化と推論カーネルの改善は、モデルの再学習なしで推論資源を減らせる。数値は企業の自己評価であり、新規基盤モデル発表ではない。 <a href="https://reflection.ai/blog/beam-inference-efficiency" rel="noopener noreferrer">Reflection公式技術解説（12月28日）</a></p>
+</section>
+<p>調査範囲：一次資料と公開検証ログを優先。学習実験の再現やLean証明の独立ビルドは行っていない。</p>
+<section class="spotlight"><h2>今日特に注目する1件</h2>
+<p><strong>逆伝播フェーズ不要の深層学習。</strong> 局所的な強化学習と分散制御で8層まで学習を安定化した成果は、従来の学習アルゴリズムを再考する具体的な研究である。今後はTransformerへの適用と、同一性能に必要な計算量の比較に注目したい。</p>
+</section>
+</article>
 <article class="edition" id="2026-12-29">
 <header class="edition-header"><time datetime="2026-12-29">2026年12月29日（火）</time><p>朝刊・日本時間</p></header>
 <section><h2>最新ニュース</h2>
