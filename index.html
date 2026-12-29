@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="世界のAIニュース、研究論文、新モデル、主要企業の動向を毎日日本語で整理。">
+<title>AIニュース朝刊</title>
+<style>
+:root{color-scheme:light;--paper:#f8f7f2;--ink:#202722;--muted:#54645c;--line:#d2d9d0;--accent:#185c43}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.85 system-ui,-apple-system,"Noto Sans",sans-serif}
+main{width:min(100% - 36px,820px);margin:auto;padding:44px 0 64px}
+.masthead{border-top:6px solid var(--ink);border-bottom:1px solid var(--ink);padding:24px 0;margin-bottom:28px}
+.kicker{font-size:.76rem;font-weight:650;letter-spacing:.16em;color:var(--accent);margin:0}
+h1{font-family:Georgia,"Noto Serif JP",serif;font-size:clamp(2.15rem,7vw,3.8rem);letter-spacing:-.055em;line-height:1.15;margin:10px 0 12px}
+.subtitle{margin:0;color:var(--muted);font-size:.95rem}
+.edition{padding:24px 0 40px;border-bottom:2px solid var(--ink)}
+.edition-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:20px}
+.edition-header time{color:var(--ink);font-weight:700;font-size:1.18rem}
+.edition-header p{margin:0;font-size:.83rem}
+section{margin:24px 0}
+h2{font-size:1rem;color:var(--accent);letter-spacing:.06em;margin:0 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+p{margin:0 0 15px}strong{font-weight:700}
+a{color:var(--accent);text-underline-offset:3px;overflow-wrap:anywhere}
+.spotlight{background:#e6eee5;padding:16px 20px;border-left:3px solid var(--accent)}
+.spotlight p:last-child{margin-bottom:0}
+footer{font-size:.8rem;color:var(--muted);padding-top:20px}
+</style>
+</head>
+<body><main>
+<header class="masthead"><p class="kicker">AI NEWS BRIEFING</p><h1>AIニュース朝刊</h1><p class="subtitle">世界のAI研究・技術・産業の動向を毎朝7時（日本時間）から更新。</p></header>
+<!-- EDITIONS:BEGIN -->
+<article class="edition" id="2026-12-29">
+<header class="edition-header"><time datetime="2026-12-29">2026年12月29日（火）</time><p>朝刊・日本時間</p></header>
+<section><h2>最新ニュース</h2>
+<p><strong>BSD予想のLean証明を独立した3つの検証器が受理</strong>　ウォータールー大学のMichael Rubinsteinによると、全18,108モジュールがエラーなくコンパイルされ、外部の3つの検証器が証明データを受理した。Lean公式の再検査は18,085モジュールまで進んだ。複数の実装で結果が一致したことで、特定の検証器の不具合が結論を左右する懸念が小さくなった。<a href="https://mrubinst.github.io/openai-bsd-lean-check/" rel="noopener noreferrer">検証記録（12月29日15時31分・日本時間）</a></p>
+<p><strong>中国で人工知能法案の初回審議が始まる</strong>　全6章81条の草案は、AIの開発から利用までを通じたリスク管理を掲げる。今後の審議では、開発企業と導入企業のどちらがどの段階で安全性を確認するのかが焦点になる。<a href="https://www1.xinhuanet.com/politics/20261228/cecb266678354c819fd48d442d3c0a62/c.html" rel="noopener noreferrer">新華社（12月28日）</a></p>
+</section>
+<section><h2>研究論文</h2>
+<p><strong>OpenAIが強いBSD予想に関する論文8編とLean 4の形式化を公開</strong>　対象には数体上のアーベル多様体が含まれる。論文と形式化を読み比べると、数学者が通常使う予想の仮定や結論がLeanの定理文にどう反映されたかを検討できる。<a href="https://github.com/openai/math" rel="noopener noreferrer">論文・コード（12月27日）</a> · <a href="https://www.math.uwaterloo.ca/~mrubinst/openai_bsd/" rel="noopener noreferrer">ウォータールー大学の解説</a></p>
+</section>
+<section><h2>新モデル</h2>
+<p><strong>Grok 4.8の公開前評価で候補ごとにスコア差</strong>　イーロン・マスク氏が公開したグラフでは、同じ指標で候補のスコアが38.1から46.7まで分かれた。提供側の測定値なので、他社モデルと比較する際は提供版の推論条件と第三者評価を確認したい。<a href="https://x.com/elonmusk/status/2137052839180681674" rel="noopener noreferrer">本人の投稿（12月27日）</a> · <a href="https://gigazine.net/news/20261228-grok-4-8-benchmark-score/" rel="noopener noreferrer">GIGAZINE（12月28日）</a></p>
+</section>
+<section><h2>主要企業の動向</h2>
+<p><strong>xAIが3.6兆パラメータのループ型モデルを学習中</strong>　マスク氏によると、Grok 4.8の基盤となる1.8兆規模のモデルに続き、規模を倍にしたモデルを学習している。同じ層を繰り返し使う設計では、反復回数も推論コストに影響する。次の評価で注目したいのは、同じ計算予算でどこまで精度が上がるかだ。<a href="https://elonmuskarchive.org/posts/2136508265571721228" rel="noopener noreferrer">発言記録（12月25日）</a> · <a href="https://gigazine.net/news/20261228-grok-4-8-benchmark-score/" rel="noopener noreferrer">続報（12月28日）</a></p>
+</section>
+<section class="spotlight"><h2>今日特に注目する1件</h2>
+<p><strong>BSD予想の独立検証。</strong> 外部の検証器が証明を受理した今、数学的な内容を吟味するなら、まず11件の定理文が元の問題を過不足なく表しているかを確認したい。</p>
+</section>
+</article>
+<!-- EDITIONS:END -->
+<footer>AIニュース朝刊 · 各記事の情報源は文中のリンクから確認できます。</footer>
+</main></body></html>
