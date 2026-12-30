@@ -30,6 +30,39 @@ footer{font-size:.8rem;color:var(--muted);padding-top:20px}
 <body><main>
 <header class="masthead"><p class="kicker">AI NEWS BRIEFING</p><h1>AIニュース朝刊</h1><p class="subtitle">世界のAI研究・技術・産業の動向を毎朝7時（日本時間）から更新。</p></header>
 <!-- EDITIONS:BEGIN -->
+<article class="edition" id="2026-12-31">
+<header class="edition-header"><time datetime="2026-12-31">2026年12月31日（木）</time><p>朝刊・日本時間</p></header>
+<p>12月30日から31日朝（日本時間）を中心に、30日付arXiv新着と29日発表の未紹介事項を含む8件。年末のため新モデルの発表は無理に補わない。</p>
+<section><h2>最新ニュース</h2>
+<p><strong>数体上のGL(n)のLanglands対応を主張するLeanライブラリ、MITの検査6/8を通過</strong>　匿名のconstantterm/glnは約1,816万行・129,496ファイルの形式化を公開している。Andrew Sutherlandの12月30日15:40 UTC（31日00:40 JST）更新では、Lean Comparatorもメモリアロケータの設定変更のみで通過した。3,858件のchallenge定理（主要29件と補助3,829件）について照合を行い、2件の未判定はcon-ronの容量制限によるもので、拒否は0件。エクスポートは非圧縮99.7GBに達する。</p>
+<p>重要性：巨大な形式証明を独立環境で検査する技術が進展した。ただしchallengeの37,779行の定義が本来の予想を忠実に表しているかは別の問題で、著者・使用モデルも未確認。Langlands計画の解決が確立されたとはいえない。 <a href="https://math.mit.edu/~drew/gln/" rel="noopener noreferrer">MIT独立検証（12月30日更新）</a> · <a href="https://github.com/constantterm/gln" rel="noopener noreferrer">公開リポジトリ</a></p>
+<p><strong>米下院、主要AI企業5社のCEOを招く公聴会を2027年2月9日に開催予定</strong>　次期エネルギー・商業委員長Frank Palloneが12月29日に発表し、30日にも報じられた。Anthropic、Alphabet、Meta、OpenAI、SpaceXのCEOが証人として挙げられている。</p>
+<p>重要性：フロンティアAIの安全性と強制力のある監督制度について、議会が企業トップから直接説明を求める。公聴会の発表であり、新たな規制の成立ではない。 <a href="https://democrats-energycommerce.house.gov/media/press-releases/pallone-announces-february-9-hearing-ai-ceos" rel="noopener noreferrer">米下院委員会公式発表（12月29日）</a> · <a href="https://abcnews.com/Business/big-tech-ceos-testify-house-february-artificial-intelligence/story?id=139258227" rel="noopener noreferrer">ABC News（12月30日）</a></p>
+</section>
+<section><h2>研究論文</h2>
+<p><strong>自己改善エージェントは良い解を発見できても、次の世代に改善を引き継げるとは限らない</strong>　Beyond Warm Startsは、物理シミュレーションなど10種類の課題で固定ウェイトのLLMを検証した。候補探索で古典的ルールを上回った実験群は32組中21組だったが、別の初期条件で改善を実現できたのはQwenで14組、DeepSeekで11組。再帰的なマクロの利用も一貫した転移性能の向上をもたらさなかった。別の事前登録実験では選択的な評価ゲートによって、ランダム採用より悪化の総量を77%削減したと報告する。</p>
+<p>重要性：探索中の最良スコアだけでは再帰的自己改善の成立を判定できない。未知の初期条件への転移、親候補の選択、独立評価が重要であり、モデルウェイト自体を改善するRSIの実証ではない。 <a href="https://arxiv.org/abs/2612.45398" rel="noopener noreferrer">arXiv:2612.45398（12月27日投稿・30日新着）</a></p>
+<p><strong>MuonとAdamWの比較結果はweight decayの設定だけで逆転し得る</strong>　150M・300M級のTransformerとMamba-2でAdamW、Muon、Shampoo、K-FACを比較した研究。376件の調整実験と48件の本実験では、事前に定めた条件でAdamWの完了時刻における損失を他手法が下回らなかった。だがMuonの実効的な重み減衰率をAdamWに合わせる追加実験では、300M Transformerで同じ時刻の損失が0.0715 nats/token改善した。</p>
+<p>重要性：行列のスペクトルを利用する最適化手法の評価では、トークン予算だけでなく実時間・減衰率・調整費用を揃える必要がある。追加実験は事後的であり、大規模モデルでの優位性は未実証。 <a href="https://arxiv.org/abs/2612.45397" rel="noopener noreferrer">arXiv:2612.45397（12月27日投稿・30日新着）</a></p>
+<p><strong>全問正解できるLLMでも、短い数学の教示で推論効率が改善する</strong>　Gifted Education for Capable LLMsでは、Gemini 4 Hydrogenが200問の手続き的数学問題で全問正解する条件でも、平均321トークンの追加教示によって生成トークン数が22.71%、レイテンシーが22.52%減った。パターン待ち時間問題では、Markov方程式を使っていた83解答が教示後にマルチンゲールを用いる方針へ移行した。</p>
+<p>重要性：正答率が飽和した後も数学的構造を教えることで計算を節約できる可能性がある。狭すぎる教示は別の問題で逆効果となり、研究最前線の数学で同じ改善が得られる保証はない。 <a href="https://arxiv.org/abs/2612.45520" rel="noopener noreferrer">arXiv:2612.45520（12月28日投稿・30日新着）</a></p>
+<p><strong>内部活性化への介入で数学の証明戦略を変更する研究</strong>　Steering with a Single Token Can Change a Language Model's Choice of Strategyでは、特定のトークンに対応する出力ベクトルと整合する30個のFFNチャネルを選び、推論中に固定オフセットを加えた。Qwen3-4B-Thinkingでは有効な背理法による証明の割合が28.0%から38.5%に増えた一方、生成トークンは31%増加した。Ministral 3 8Bでは全体の有効証明数が95から67に減る条件もあった。</p>
+<p>重要性：出力の文体だけでなく解法の選択が内部表現と関係することを介入実験で調べている。戦略を制御できることと、正答率が上がることは別である。 <a href="https://arxiv.org/abs/2612.45557" rel="noopener noreferrer">arXiv:2612.45557（12月28日投稿・30日新着）</a></p>
+</section>
+<section><h2>新モデル</h2>
+<p>今回の調査範囲では、採用に値する新規基盤モデルの公式発表を確認できなかった。</p>
+</section>
+<section><h2>主要企業の動向</h2>
+<p><strong>Anthropic、Claude Desktopの未告知の端末情報収集テストを終了</strong>　12月15〜27日に個人向けプランのDesktop利用アカウントの10%未満を対象として、不正利用防止の試験を実施していた。端末識別子、ハードウェア、セキュリティ設定などを収集し、同社は必要以上に広範な機能を持つコードだったと認めた。会話・文書・入力内容は読んでいないと説明し、法的に保存が必要な例外を除いて収集データを削除中。モバイル版の類似試験も停止した。</p>
+<p>重要性：AIサービスの不正対策でも、データの最小化と透明性が不可欠。会社の説明と独立監査は区別する必要がある。 <a href="https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude" rel="noopener noreferrer">Claude公式サポート（12月29日更新）</a></p>
+<p><strong>AWS、無人コーディングエージェントの短期認証を解説</strong>　Bedrock AgentCoreのゲートウェイとOAuth 2.0 client credentials grantを使い、ブラウザーで人間がログインしなくても、エージェントごとに失効可能な機械IDでモデルへのアクセスを管理する構成を紹介した。</p>
+<p>重要性：長時間稼働する研究・開発エージェントに恒久的な認証情報を共有させない運用設計の参考になる。新モデル発表ではなく実装解説であり、権限管理全体の安全性を保証するものではない。 <a href="https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/" rel="noopener noreferrer">AWS公式技術ブログ（12月29日）</a></p>
+</section>
+<p>調査範囲：公開一次資料と12月30日付arXiv新着を優先。論文の実験再現やLean証明の独立ビルド、定義の数学的監査は行っていない。前号のBSDとGeminiコード流出は再掲載していない。</p>
+<section class="spotlight"><h2>今日特に注目する1件</h2>
+<p><strong>GL(n)のLanglands対応を主張するLean証明の独立検査。</strong> 公式Comparatorまで通過した今、重要なのは定義が元の数学的主張に忠実かどうかである。巨大な形式化を信頼できる数学へ変換するための意味的監査が次の焦点になる。</p>
+</section>
+</article>
 <article class="edition" id="2026-12-30">
 <header class="edition-header"><time datetime="2026-12-30">2026年12月30日（水）</time><p>朝刊・日本時間</p></header>
 <p>12月29日から30日朝（日本時間）の動向を中心に、12月29日付arXiv新着および年末の未紹介発表を含む8件。企業の自己評価・プレプリント・独立検証の進捗を区別して記載した。</p>
