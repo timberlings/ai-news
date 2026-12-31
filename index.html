@@ -30,6 +30,38 @@ footer{font-size:.8rem;color:var(--muted);padding-top:20px}
 <body><main>
 <header class="masthead"><p class="kicker">AI NEWS BRIEFING</p><h1>AIニュース朝刊</h1><p class="subtitle">世界のAI研究・技術・産業の動向を毎朝7時（日本時間）から更新。</p></header>
 <!-- EDITIONS:BEGIN -->
+<article class="edition" id="2027-01-01">
+<header class="edition-header"><time datetime="2027-01-01">2027年1月1日（金）</time><p>朝刊・日本時間</p></header>
+<p>12月31日から1月1日朝（日本時間）を中心に、31日付arXiv新着と30日発表の未紹介事項を含む8件。年末年始のため、研究論文を多めに選定した。</p>
+<section><h2>最新ニュース</h2>
+<p><strong>SpaceXによるClaudeからGrokへの知識蒸留をNYTが報道</strong>　New York Timesは関係者の証言を基に、SpaceXの技術者が1年以上にわたりClaudeの出力をGrokの開発に利用していたと報じた。Musk氏はReutersが伝えた説明で、Claudeへのアクセスが一時停止されたことや、その後に問題が解消されたことを認めた。コードの学習例がGrokの総学習トークンに比べ少ないとも主張している。</p>
+<p>重要性：モデル間の能力移転をめぐる契約と競争の問題である。事前学習に占める比率が小さくても、特定能力の追加学習での効果は別途評価が必要。具体的なデータ量、性能への寄与、契約違反の有無は独立確認されていない。 <a href="https://www.inquirer.com/business/technology/ai-elon-musk-spacex-anthropic-openai-20261231.html" rel="noopener noreferrer">NYT記事の転載（12月31日）</a> · <a href="https://www.reuters.com/business/media-telecom/spacex-covertly-used-anthropic-ai-train-grok-new-york-times-reports-2026-12-30/" rel="noopener noreferrer">Reuters（12月30日）</a></p>
+</section>
+<section><h2>研究論文</h2>
+<p><strong>RLVRの勾配をランダムスケッチで計測：16 rolloutでは方向推定が極めて不安定</strong>　Measuring Gradient Geometry in Language-Model RLVR With Sketched Gradientsは、各生成系列の勾配をCountSketchで低次元に射影して、内積・方向・推定ノイズを解析した。1プロンプト16 rolloutの場合、大予算で得た参照勾配とのコサイン類似度の中央値はモデルや学習段階により0.02〜0.20。学習初期には問題間で共通の勾配方向があるが、報酬が飽和する段階では弱くなる。グループ相対ベースラインや正答率に応じたrollout配分が推定の信頼性を改善した。</p>
+<p>重要性：巨大な勾配ベクトルを保存せずにRLの統計的性質を直接測れる。勾配の共分散・スペクトル、推定量の分散、計算予算の配分を結び付ける研究である。参照勾配も有限サンプルによる推定であり、全モデルへの一般化は未確認。 <a href="https://arxiv.org/abs/2612.47910" rel="noopener noreferrer">arXiv:2612.47910（12月29日投稿・31日新着）</a></p>
+<p><strong>Humanize 2：並列研究エージェントをPythonで構成し、Lean-Evalの291/322問を解決</strong>　Humanize 2は既存の14種類のエージェントCLIを、Pythonに埋め込んだワークフローと実行基盤から制御する。セッションの更新、並列数、予算、作業環境、障害復旧をモデルの外で管理する。著者はLean-Evalで291/322問、OpenAI由来の研究問題8問でLean証明を生成し、最大165エージェントの同時実行を報告した。量子化レシピの探索でも12条件中11条件で公開比較手法を上回ったとしている。</p>
+<p>重要性：モデル性能とハーネスの性能を切り分け、大規模な数学・工学研究の手順そのものを再利用可能にする設計。ベンチマークの解決は新規定理の発見と同義ではなく、証明の意味的忠実性も別途確認が必要。 <a href="https://arxiv.org/abs/2612.47497" rel="noopener noreferrer">arXiv:2612.47497（12月22日投稿・31日新着）</a></p>
+<p><strong>RLの性能改善は学習seedのばらつきを超えているか：292論文の調査</strong>　2025年7月〜2026年6月のRL手法論文を対象に、300本を無作為抽出して調査。適格292本のうち、主要比較で独立した再学習を明記したのは31本（10.6%）だった。正答率などを比較した240本の改善幅中央値は1.9ポイント。別の30論文から集めたseed間変動と照合した117比較のうち、対応する標準偏差の中央値を仮定すると、差が1.96標準誤差を超えたのは44件（37.6%）だった。</p>
+<p>重要性：単一の学習runで数ポイント改善したという主張は慎重に扱うべきである。評価時に複数回答を生成することと、独立した学習を反復することは異なる。外部論文の分散推定を借りた分析なので、残りの手法が無効と証明されたわけではない。 <a href="https://arxiv.org/abs/2612.47345" rel="noopener noreferrer">arXiv:2612.47345（12月29日投稿・31日新着）</a></p>
+<p><strong>有限精度TransformerのRoPEは認識可能な正則言語を増やさない</strong>　Rotary Transformers Recognize No New Regular Languagesは、代数的な回転周波数を使うRoPEが、固定数値精度の因果Transformerの認識可能な正則言語のクラスを広げないことを証明した。任意の実周波数では、回転軌道のトーラス内の閉包が連結であることがクラス不変の必要十分条件になる。標準的なRoPEでこれが成立する理由にはπの超越性が関係する。Attentionの和の丸め方によってR-trivial言語とstar-free言語の差が生じる。</p>
+<p>重要性：調和解析・エルゴード理論・計算理論を通して位置符号化の能力限界を定式化する成果。固定精度・特定の計算モデルの定理であり、外部記憶や無制限の自己回帰生成を使うLLM全体に同じ結論が適用されるとは限らない。 <a href="https://arxiv.org/abs/2612.47198" rel="noopener noreferrer">arXiv:2612.47198（12月29日投稿・31日新着）</a></p>
+<p><strong>AIによる重み直接編集、故障修復には有効だが新しい推論能力の獲得は難しい</strong>　二つの独立した研究を比較する。When Agents Can Rewrite Model Weightsでは、勾配を使わないGPT-6.3の編集により、意図的に損傷させた12件のRL学習runで失われたスコアの平均78.2%を回復した（固定スクリプトは23.5%）。一方、A Systematic Study into Weight-Space Programmingでは、GPT-6.2 Astraがforward passなしでCNNの重みからCIFAR-10の10クラス名を復元したが、重みの直接構成による学習性能は逆伝播を下回った。</p>
+<p>重要性：重みを直接操作するAIは故障診断、表現の解釈、局所修復には有望だが、勾配法に代わる汎用的学習法にはまだなっていない。前者は12月28日投稿で、31日の研究紹介を受けて新着の後者と合わせて掲載した。 <a href="https://arxiv.org/abs/2612.44245" rel="noopener noreferrer">arXiv:2612.44245（12月28日投稿）</a> · <a href="https://arxiv.org/abs/2612.48142" rel="noopener noreferrer">arXiv:2612.48142（12月30日投稿・31日新着）</a></p>
+</section>
+<section><h2>新モデル</h2>
+<p><strong>Alibaba、Qwen-Audio-4シリーズをAPI公開：音声対話と推論・ツール実行を分離</strong>　Model Studioの12月30日付リリース記録に、Live、ASR、ASR-Streaming、TTSが追加された。31日更新の公式文書によれば、Liveは双方向の割り込みを許す全二重音声対話を採用し、簡単なタスクは前段の音声モデル、複雑な推論やツール利用は後段のモデルに振り分ける。ASRは話者分離とタイムスタンプ、TTSは多言語の音声生成と発話制御を備える。</p>
+<p>重要性：対話の低遅延性と長時間のエージェント作業を両立するアーキテクチャとして重要。今回確認したのはAPI提供と仕様であり、重みの公開や独立ベンチマークでの優位性は確認していない。 <a href="https://docs.qwencloud.com/changelog/models" rel="noopener noreferrer">QwenCloud公式リリース（12月30日）</a> · <a href="https://www.alibabacloud.com/help/en/model-studio/qwen-audio-live" rel="noopener noreferrer">Alibaba Cloud公式技術文書（12月31日更新）</a></p>
+</section>
+<section><h2>主要企業の動向</h2>
+<p><strong>Anthropicへの侵入試行が報じられる。CEOは開発速度よりセキュリティ強化を優先する方針</strong>　Reutersは12月30日、GoogleのGeminiコード流出と近い時期にAnthropicも侵入の試みを検知・阻止したと関係者情報に基づき報じた。現時点で同社のデータ・コード・モデルウェイトが盗まれた証拠はないとされる。Dario Amodei氏はセキュリティに能力開発部門の人員を振り向け、計算資源の利用を安全基準と結び付ける法律も支持した。</p>
+<p>重要性：研究上の先行優位を守るには、未公開の重み・学習基盤・認証情報を保護する能力も必要になる。Googleと同一の攻撃者かは不明で、侵入が成功したという報道ではない。 <a href="https://www.reuters.com/business/media-telecom/anthropic-saw-unsuccessful-hacking-attempts-around-same-time-google-ai-breach-2026-12-30/" rel="noopener noreferrer">Reuters（12月30日・日本時間31日）</a></p>
+</section>
+<p>調査範囲：12月31日付arXiv新着と公式文書、報道を確認。論文は主に原論文の要旨と新着情報に基づき、実験再現・Lean証明の独立検証は未実施。前号のGL(n)形式化はMITの検査状況（6/8）に更新がなかったため再掲載していない。</p>
+<section class="spotlight"><h2>今日特に注目する1件</h2>
+<p><strong>RLVRの勾配幾何をCountSketchで計測した研究。</strong> 少数rolloutの勾配推定がどれほど不安定かを直接測定した点が重要である。学習効率改善のため、ランダム射影・共分散解析・最適なサンプル配分を結び付ける具体的な研究の出発点になる。</p>
+</section>
+</article>
 <article class="edition" id="2026-12-31">
 <header class="edition-header"><time datetime="2026-12-31">2026年12月31日（木）</time><p>朝刊・日本時間</p></header>
 <p>12月30日から31日朝（日本時間）を中心に、30日付arXiv新着と29日発表の未紹介事項を含む8件。年末のため新モデルの発表は無理に補わない。</p>
