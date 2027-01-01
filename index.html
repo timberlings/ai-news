@@ -30,6 +30,38 @@ footer{font-size:.8rem;color:var(--muted);padding-top:20px}
 <body><main>
 <header class="masthead"><p class="kicker">AI NEWS BRIEFING</p><h1>AIニュース朝刊</h1><p class="subtitle">世界のAI研究・技術・産業の動向を毎朝7時（日本時間）から更新。</p></header>
 <!-- EDITIONS:BEGIN -->
+<article class="edition" id="2027-01-02">
+<header class="edition-header"><time datetime="2027-01-02">2027年1月2日（土）</time><p>朝刊・日本時間</p></header>
+<p>1月1日から2日朝（日本時間）を中心に、1月1日付arXiv新着と12月31日米国時間の未紹介発表を含む8件。新年早々、独立形式検証の進展と複数の大規模基盤モデルの公開が注目される。</p>
+<section><h2>最新ニュース</h2>
+<p><strong>GL(n)の巨大Lean形式化：独立研究者がMathlib上の52命題への橋渡しを検証</strong>　MITのAndrew Sutherlandによる1月1日16:41 UTC更新では、元のライブラリの検査結果は6/8のままだが、新たに独立記述された短い命題への導出が確認された。52命題はp曲率予想のアフィン直線の場合（2件）、Langlands関連（22件）、その他の数論・代数幾何（28件）の3群に分かれ、検査結果はそれぞれ8/8、6/8、6/8。未判定はcon-ronの容量制限によるもので、拒否はない。</p>
+<p>重要性：元の巨大な定義をそのまま信頼するのでなく、Mathlibと独立に書いた定義による命題を導出する方法は、意味的な監査を一歩進める。命題の数学的忠実性には別途確認が必要であり、Langlands計画全体の解決を認定するものではない。 <a href="https://math.mit.edu/~drew/gln/" rel="noopener noreferrer">MIT検証報告（1月1日更新）</a> · <a href="https://math.mit.edu/~drew/gln/bridges/index.html" rel="noopener noreferrer">52命題と独立検査ログ（1月1日更新）</a></p>
+<p><strong>米ニューヨーク州のフロンティアAI安全法が施行：重大事故の報告期限は72時間</strong>　RAISE Actが1月1日に施行された。対象開発者は重大な安全事故を州へ報告し、新規モデルや大幅に変更されたモデルの透明性報告を公開する。年間売上高5億ドル超の対象企業には安全性の枠組みの公開、四半期ごとのリスク評価なども求められる。Reutersによれば主要6社は登録済み。</p>
+<p>重要性：AI安全性の自主的な評価が、法的な報告・監督義務へ移行する具体例である。ただし、全ての軽微な不具合に72時間報告が必要という意味ではなく、米国全体の連邦法でもない。 <a href="https://www.governor.ny.gov/news/governor-hochul-signs-nation-leading-legislation-require-ai-frameworks-ai-frontier-models" rel="noopener noreferrer">ニューヨーク州知事発表（2025年12月19日署名）</a> · <a href="https://www.reuters.com/legal/litigation/new-yorks-ai-safety-law-takes-effect-requiring-developers-report-critical-2027-01-01/" rel="noopener noreferrer">Reuters（1月1日施行報道）</a></p>
+</section>
+<section><h2>研究論文</h2>
+<p><strong>AIエージェント群が実世界の動画から物理シミュレーターのソースコードを進化させる</strong>　Lunjun ZhangとJimmy BaのEvolving Physics Simulators via Next-Frame Prediction with Agent Swarmsは、ロボット動画の次フレーム予測誤差を評価し、勾配降下の代わりにエージェントが物理法則を含むシミュレーターのコードを書き換える研究。約1万エージェント時間を投入し、検証データでCosmos 3 Super（64B）を上回り、MuJoCoとNewtonとの比較でも検証データおよび公表済み実験20件中16件で優位性を報告した。</p>
+<p>重要性：ニューラルネットの重みに物理知識を埋め込む代わりに、検査可能な数値計算コードをデータから改善するアプローチである。予測精度が高いことは物理法則の正しさの証明ではなく、実験の独立再現も未確認。 <a href="https://arxiv.org/abs/2612.51061" rel="noopener noreferrer">arXiv:2612.51061（12月31日投稿・1月1日新着）</a></p>
+<p><strong>RLVRの信用割当を符号対称にする：報酬と無関係な更新の偏りを抑える</strong>　Sign-Symmetric Perturbation Credit for RLVRは、結果報酬と独立な条件の下で、符号対称性が条件付きadvantageの中立性の必要十分条件になり、on-policyのoptimizer適用前の期待勾配がゼロになると示す。固定参照モデルで前提文を変更した入力を一度評価し、推論過程を採点せずに信用割当を調整する。4種類の4B〜8Bモデルの44実験で、Dr.GRPO比でQwen3-8Bは6.4ポイント、Qwen3-4Bは13.4ポイントの改善を報告した。</p>
+<p>重要性：RLの勾配推定におけるバイアスを数学的条件から制御する研究。off-policy PPOのclippingでは保証が崩れ、全モデルで同程度の改善を得たわけではない。 <a href="https://arxiv.org/abs/2612.51113" rel="noopener noreferrer">arXiv:2612.51113（12月31日投稿・1月1日新着）</a></p>
+</section>
+<section><h2>新モデル</h2>
+<p><strong>SpaceXSI、Grok 5を限定ベータ公開</strong>　コーディング、工学、エージェント作業向けの新しいフロンティアモデルを12月31日米国時間に発表。通常のAPI価格は入力100万トークン2ドル、出力6ドルで、256K未満の入力ではベータ期間中それぞれ1ドル、3ドル。長文入力には別料金が適用される。企業発表では社内の工学課題で他モデルを上回ったとしている。</p>
+<p>重要性：難しい工学・科学・開発課題でのモデル間競争が進んでいる。ただし利用は選定されたアカウントに限定され、社内評価での優位性を一般的な能力の優位と混同してはいけない。 <a href="https://docs.grok.com/developers/grok-5-beta" rel="noopener noreferrer">公式API文書（12月31日更新）</a> · <a href="https://www.watch.impress.co.jp/docs/news/2168844.html" rel="noopener noreferrer">Impress Watch（1月1日）</a></p>
+<p><strong>River AI、2.66兆パラメータのRiver-1-Baseを公開</strong>　総2.66T、活性52.8B、コンテキスト1Mの高疎性MoEモデル。4人のチームが約60日で開発し、GB300上で57.3%のModel FLOPs Utilizationを達成したと報告する。事前学習トークンは15.42T。ウェイトを公開し、追加学習・商用利用・蒸留を認める独自ライセンスを採用しているが、配布する派生モデルには名称にRiverを含める条件がある。</p>
+<p>重要性：少人数のチームでも、学習基盤の最適化と高疎性MoEによって大規模な事前学習を実施できる可能性を示す。比較計算量の一部は推定であり、未調整のベースモデルなので対話性能や独立評価は別途確認が必要。 <a href="https://river.ai/river-1-base" rel="noopener noreferrer">River公式技術報告（12月31日）</a></p>
+<p><strong>Arcee AI、反復型426BモデルNeo-Flashと206BモデルNeo-Liteを公開</strong>　Neo-Flash-Baseは総426B、1回の処理で活性7.04B、層の反復を含めると13.19B相当の重みを使用する。中央24層を3回実行して実効深さを48層から96層へ拡大。約19日・18Tトークンの学習の最後7.5Tで反復を導入した。Neo-Lite-Baseは総206B、活性4.07B、65Tトークンで学習したと報告している。</p>
+<p>重要性：パラメータ数、活性率、反復深度、学習トークン数を独立した設計変数として調整する実例である。反復による数学・推論性能の改善は企業の比較実験に基づき、独立評価や実際の消費電力の確認は残る。 <a href="https://www.arcee.ai/blog/introducing-neo-flash-base-and-neo-lite-base" rel="noopener noreferrer">Arcee AI公式発表（1月1日）</a></p>
+</section>
+<section><h2>主要企業の動向</h2>
+<p><strong>Anthropic、Claudeのチャット等のタイトルを不正利用防止業者Siftへ誤送信していたと公表</strong>　公式サポートの説明によると、チャット・プロジェクト・artifactのタイトルと一部のモバイル位置情報が、必要のない形で外部業者へ送信されていた。タイトルにはプロンプトの一部が含まれる可能性があるが、会話全文は送信していないという。Anthropicは修正とデータ削除を進め、Reutersによればデータ収集と外部業者の監査も実施する方針。</p>
+<p>重要性：AIサービスのプライバシーでは会話本文だけでなく、自動生成されたタイトルや利用状況のデータも管理対象になる。削除完了や独立監査の結果は未確認であり、以前報じられた外部からの侵入試行とは別件である。 <a href="https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider" rel="noopener noreferrer">Claude公式サポート（1月1日更新）</a> · <a href="https://www.reuters.com/business/anthropic-audit-data-practices-vendor-ties-after-privacy-incidents-2027-01-01/" rel="noopener noreferrer">Reuters（1月1日）</a></p>
+</section>
+<p>調査範囲：公式発表、独立検証ページ、1月1日付arXiv新着および原論文の要旨を確認。論文の実験再現、Leanの独立ビルド、企業モデルの独立性能評価は実施していない。前号の知識蒸留報道、勾配スケッチ研究は再掲載していない。</p>
+<section class="spotlight"><h2>今日特に注目する1件</h2>
+<p><strong>GL(n)形式化から独立記述の52命題への橋渡し。</strong> 巨大な証明がコンパイルできることと、意図された数学的主張が証明されていることの間にある隔たりを縮める具体的な手法である。形式数学の意味的監査の基盤として注目したい。</p>
+</section>
+</article>
 <article class="edition" id="2027-01-01">
 <header class="edition-header"><time datetime="2027-01-01">2027年1月1日（金）</time><p>朝刊・日本時間</p></header>
 <p>12月31日から1月1日朝（日本時間）を中心に、31日付arXiv新着と30日発表の未紹介事項を含む8件。年末年始のため、研究論文を多めに選定した。</p>
